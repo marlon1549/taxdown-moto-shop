@@ -1,0 +1,42 @@
+service: moto-shop-taxdown-api 
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  stage: dev
+  region: us-east-1
+  memorySize: 512
+  timeout: 29  
+  profile: taxdown-challenge
+  
+  environment:
+    MONGODB_URI: ${env:MONGODB_URI}
+    JWT_SECRET: ${env:JWT_SECRET}
+    NODE_ENV: dev
+
+build:
+  esbuild:
+    bundle: true
+    minify: false
+    sourcemap: true
+    exclude:
+      - '@aws-sdk/*'
+    target: node20
+    platform: node
+    format: cjs
+
+functions:
+  api:
+    handler: src/handler.handler 
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
+          cors: true
+
+package:
+  patterns:
+    - '!tests/**'
+    - '!*.md'
+    - '!.git/**'
+    - '!.vscode/**'
