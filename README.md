@@ -48,3 +48,6 @@ JWT_SECRET="TU_CLAVE_SECRETA_SUPER_LARGA_AQUI"
 
 # URI de tu base de datos MongoDB Atlas
 MONGODB_URI="mongodb+srv://[USUARIO]:[PASSWORD]@[CLUSTER].mongodb.net/moto_shop_db?retryWrites=true&w=majority"
+
+#Ejecutar la api en dev
+npm run dev
